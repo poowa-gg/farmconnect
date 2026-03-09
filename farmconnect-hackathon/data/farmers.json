@@ -1,0 +1,108 @@
+{
+  "2348012345678": {
+    "name": "Mallam Usman",
+    "crop": "maize",
+    "farmSize": 2.5,
+    "region": "kaduna",
+    "sensorData": {
+      "moisture": 35,
+      "temperature": 28,
+      "humidity": 65
+    },
+    "history": [],
+    "reputation": 145,
+    "questionsAnswered": 23,
+    "specialty": "maize",
+    "verified": true,
+    "airtimeEarned": 4500,
+    "language": "hausa",
+    "pendingRatings": {},
+    "activeAssignments": {}
+  },
+  "2348091111111": {
+    "name": "Aisha Bello",
+    "crop": "maize",
+    "farmSize": 3,
+    "region": "kaduna",
+    "sensorData": {
+      "moisture": 42,
+      "temperature": 30,
+      "humidity": 58
+    },
+    "history": [],
+    "reputation": 210,
+    "questionsAnswered": 41,
+    "specialty": "maize",
+    "verified": true,
+    "airtimeEarned": 7000,
+    "language": "hausa",
+    "pendingRatings": {},
+    "activeAssignments": {}
+  },
+  "2348082222222": {
+    "name": "Chinedu Okeke",
+    "crop": "maize",
+    "farmSize": 2,
+    "region": "kaduna",
+    "sensorData": {
+      "moisture": 39,
+      "temperature": 29,
+      "humidity": 62
+    },
+    "history": [],
+    "reputation": 180,
+    "questionsAnswered": 33,
+    "specialty": "maize",
+    "verified": true,
+    "airtimeEarned": 5200,
+    "language": "igbo",
+    "pendingRatings": {},
+    "activeAssignments": {}
+  },
+  "2348073333333": {
+    "name": "Jean Pierre",
+    "crop": "maize",
+    "farmSize": 2.2,
+    "region": "kaduna",
+    "sensorData": {
+      "moisture": 44,
+      "temperature": 27,
+      "humidity": 67
+    },
+    "history": [],
+    "reputation": 160,
+    "questionsAnswered": 27,
+    "specialty": "maize",
+    "verified": true,
+    "airtimeEarned": 4800,
+    "language": "french",
+    "pendingRatings": {},
+    "activeAssignments": {}
+  },
+  "2348068672841": {
+    "name": "New Farmer",
+    "crop": "maize",
+    "farmSize": 1,
+    "region": "general",
+    "sensorData": {
+      "moisture": 45,
+      "temperature": 28,
+      "humidity": 60
+    },
+    "history": [],
+    "language": "english"
+  },
+  "2348132455646": {
+    "name": "New Farmer",
+    "crop": "maize",
+    "farmSize": 1,
+    "region": "general",
+    "sensorData": {
+      "moisture": 45,
+      "temperature": 28,
+      "humidity": 60
+    },
+    "history": [],
+    "language": "english"
+  }
+}

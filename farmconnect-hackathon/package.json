@@ -1,0 +1,26 @@
+{
+    "name":  "farmconnect-hackathon",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "dev":  "nodemon server.js"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "@google/generative-ai":  "^0.24.1",
+                         "africastalking":  "^0.7.9",
+                         "body-parser":  "^2.2.2",
+                         "dotenv":  "^17.3.1",
+                         "express":  "^5.2.1"
+                     },
+    "devDependencies":  {
+                            "nodemon":  "^3.1.13"
+                        }
+}

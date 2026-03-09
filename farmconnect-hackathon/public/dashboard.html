@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmConnect Insights Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #10221a;
+      --muted: #5c6d64;
+      --brand: #14684f;
+      --brand-2: #2e8f6f;
+      --line-a: #0f8b8d;
+      --line-b: #f18f01;
+      --line-c: #d7263d;
+      --border: #dce5e1;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 10% 10%, #eaf7f3, var(--bg));
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, var(--brand), var(--brand-2));
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(20, 104, 79, 0.25);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+    }
+
+    .controls {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 140px 140px 100px;
+      gap: 10px;
+    }
+
+    input, button {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0 12px;
+      font-size: 14px;
+    }
+
+    input { background: rgba(255,255,255,0.95); color: #193126; }
+    button { background: #fff; color: var(--brand); border: 0; font-weight: 600; cursor: pointer; }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-label { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin: 0; }
+
+    .charts {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .chart h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .plot {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbfa, #ffffff);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>FarmConnect Hardware Insights</h1>
+      <div>Real-time telemetry trends and sensor summary.</div>
+      <div class="controls">
+        <input id="phoneInput" placeholder="Phone number e.g. 2348012345678" value="2348012345678">
+        <input id="hoursInput" type="number" min="1" value="24">
+        <input id="pointsInput" type="number" min="5" value="50">
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </section>
+
+    <section class="grid">
+      <article class="card"><p class="kpi-label">Samples</p><p class="kpi-value" id="samples">-</p></article>
+      <article class="card"><p class="kpi-label">Avg Moisture</p><p class="kpi-value" id="avgMoisture">-</p></article>
+      <article class="card"><p class="kpi-label">Avg Temperature</p><p class="kpi-value" id="avgTemp">-</p></article>
+      <article class="card"><p class="kpi-label">Avg Humidity</p><p class="kpi-value" id="avgHumidity">-</p></article>
+    </section>
+
+    <section class="charts">
+      <article class="card chart">
+        <h3>Moisture Trend (%)</h3>
+        <div class="plot" id="moisturePlot"></div>
+      </article>
+      <article class="card chart">
+        <h3>Temperature Trend (C)</h3>
+        <div class="plot" id="temperaturePlot"></div>
+      </article>
+      <article class="card chart">
+        <h3>Humidity Trend (%)</h3>
+        <div class="plot" id="humidityPlot"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function lineSvg(values, color) {
+      if (!values.length) return '<svg viewBox="0 0 100 100"></svg>';
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = Math.max(1, max - min);
+      const points = values.map((v, i) => {
+        const x = (i / Math.max(1, values.length - 1)) * 100;
+        const y = 100 - (((v - min) / span) * 86 + 7);
+        return `${x.toFixed(2)},${y.toFixed(2)}`;
+      }).join(' ');
+      return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
+        <polyline fill="none" stroke="${color}" stroke-width="2.2" points="${points}" />
+      </svg>`;
+    }
+
+    async function loadDashboard() {
+      const phoneNumber = document.getElementById('phoneInput').value.trim();
+      const hours = Number(document.getElementById('hoursInput').value || 24);
+      const points = Number(document.getElementById('pointsInput').value || 50);
+      const status = document.getElementById('status');
+
+      status.textContent = 'Loading...';
+      try {
+        const [summaryResp, trendsResp] = await Promise.all([
+          fetch(`/api/insights/summary?phoneNumber=${encodeURIComponent(phoneNumber)}&hours=${hours}`),
+          fetch(`/api/insights/trends?phoneNumber=${encodeURIComponent(phoneNumber)}&hours=${hours}&points=${points}`)
+        ]);
+
+        const summaryData = await summaryResp.json();
+        const trendsData = await trendsResp.json();
+
+        const summary = summaryData.summary || {};
+        const avg = summary.averages || {};
+        const rows = trendsData.data || [];
+
+        document.getElementById('samples').textContent = summary.count ?? 0;
+        document.getElementById('avgMoisture').textContent = avg.moisture == null ? '-' : `${avg.moisture}%`;
+        document.getElementById('avgTemp').textContent = avg.temperature == null ? '-' : `${avg.temperature}C`;
+        document.getElementById('avgHumidity').textContent = avg.humidity == null ? '-' : `${avg.humidity}%`;
+
+        document.getElementById('moisturePlot').innerHTML = lineSvg(rows.map(x => x.moisture), '#0f8b8d');
+        document.getElementById('temperaturePlot').innerHTML = lineSvg(rows.map(x => x.temperature), '#f18f01');
+        document.getElementById('humidityPlot').innerHTML = lineSvg(rows.map(x => x.humidity), '#d7263d');
+
+        status.textContent = `Updated: ${new Date().toLocaleTimeString()} | Points: ${rows.length}`;
+      } catch (error) {
+        status.textContent = `Load failed: ${error.message}`;
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+    loadDashboard();
+  </script>
+</body>
+</html>
